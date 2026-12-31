@@ -22,6 +22,13 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// House Call: a four-end curling match against an AI skip. Aim with the pointer, charge the
+// delivery, then sweep to carry the stone and hold its line. This entrypoint packages the
+// single-file game in game/ plus its screenshots into the dossier the judges read.
+const ENTRY_TITLE = 'House Call';
+const ENTRY_TAGLINE = 'Draw, guard, take out: four ends, four stones a side, closest to the button scores.';
+console.log(`${ENTRY_TITLE} - ${ENTRY_TAGLINE}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
